@@ -1,0 +1,17 @@
+{
+  "name": "GECKO CARE",
+  "short_name": "GECKO CARE",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6f8f6",
+  "theme_color": "#173d32",
+  "description": "베이비 머피 패턴리스 레오파드게코 케어 앱",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

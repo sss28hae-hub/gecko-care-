@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173d32">
+<meta name="description" content="베이비 머피 패턴리스 레오파드게코를 위한 GECKO CARE 사육 준비 및 돌봄 기록 앱">
+<title>GECKO CARE | 나의 첫 게코</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{--green:#1d7255;--dark:#173d32;--mint:#eaf5ef;--bg:#f6f8f6;--ink:#20332b;--muted:#718078;--line:#e1e9e3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
+header{background:linear-gradient(135deg,#173d32,#286b50);color:white;padding:28px 18px 25px;border-radius:0 0 26px 26px}
+.wrap{max-width:760px;margin:auto;padding:0 16px}header .tag{font-size:12px;letter-spacing:2px;opacity:.8}h1{font-size:29px;margin:8px 0 4px}header p{margin:0;color:#d7e9df;font-size:14px}
+main{padding:18px 0 42px}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:17px;margin:13px 0;box-shadow:0 3px 14px #1d39200a}
+h2{font-size:17px;margin:0 0 13px}.sub{font-size:12px;color:var(--muted);margin-top:-7px;margin-bottom:12px}
+input,textarea,button{font:inherit}input[type=text],input[type=date],input[type=number],textarea{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px;background:#fbfdfb;color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:var(--mint);border-radius:13px;padding:12px}.stat b{font-size:23px;color:var(--green);display:block}.stat span{font-size:12px;color:var(--muted)}
+.progress{height:9px;background:#e8eee9;border-radius:20px;overflow:hidden;margin:9px 0}.bar{height:100%;background:#2a956b;width:0;transition:.2s}
+.group{margin:13px 0}.group h3{font-size:14px;margin:0 0 7px}.item{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #f0f3f0;font-size:14px}.item:last-child{border:0}.item input{accent-color:var(--green);width:18px;height:18px;margin:0;flex:none}.item.done span{text-decoration:line-through;color:#91a098}
+button{border:0;border-radius:11px;padding:11px 14px;background:var(--green);color:white;font-weight:650;cursor:pointer}.secondary{background:var(--mint);color:var(--green)}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.small{font-size:12px;color:var(--muted);line-height:1.55}.daily label{display:flex;gap:10px;padding:9px 0;font-size:14px}.daily input{accent-color:var(--green);width:18px;height:18px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:8px 0 30px}
+@media(max-width:430px){.grid{grid-template-columns:1fr 1fr}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="tag">BABY LEOPARD GECKO · PET JOURNAL</div><h1>🦎 GECKO CARE</h1><p>나의 첫 머피 패턴리스와 함께하는 집사 생활</p></div></header>
+<main class="wrap">
+<section class="panel">
+<h2>🤍 우리 집 게코</h2>
+<div class="row"><div><label class="small" for="petName">이름</label><input id="petName" type="text" placeholder="이름을 입력해줘"></div><div><label class="small" for="adoptDate">입양 예정일</label><input id="adoptDate" type="date"></div></div>
+<p class="small">모프: 머피 패턴리스 · 성장 단계: 베이비</p>
+</section>
+<section class="panel">
+<h2>📋 입양 준비 진행률</h2><div class="grid"><div class="stat"><b id="percent">0%</b><span>준비 완료</span></div><div class="stat"><b id="count">0 / 25</b><span>준비 항목</span></div></div><div class="progress"><div class="bar" id="bar"></div></div>
+<div id="checklist"></div>
+</section>
+<section class="panel daily">
+<h2>☀️ 오늘의 돌봄 기록</h2><p class="sub" id="today"></p>
+<div id="dailyTasks"></div>
+<div class="row"><button class="secondary" id="resetDaily">오늘 체크 초기화</button><button id="saveDaily">오늘 기록 저장</button></div>
+<p class="small" id="dailyStatus" aria-live="polite"></p>
+</section>
+<section class="panel">
+<h2>⚖️ 체중 기록</h2><div class="row"><div><label class="small" for="weightDate">날짜</label><input id="weightDate" type="date"></div><div><label class="small" for="weight">체중 (g)</label><input id="weight" type="number" min="0" step="0.1" placeholder="예: 12.5"></div></div><button style="margin-top:10px;width:100%" id="addWeight">체중 기록 추가</button><div id="weights" class="small" style="margin-top:12px"></div>
+</section>
+<section class="panel">
+<h2>🌿 베이비 게코 케어 메모</h2>
+<p class="small">• 사육장 환경을 미리 가동하고 온도조절기와 바닥 표면 온도를 확인해요.<br>• 따뜻한 은신처, 시원한 은신처, 습식 은신처를 각각 마련해요.<br>• 베이비가 삼키기 적절한 크기의 먹이를 준비하고 칼슘·비타민 급여법을 확인해요.<br>• 처음에는 키친타월을 사용하면 배설물과 건강 상태를 관찰하기 쉬워요.<br>• 개체별 적정 온도·보충제 급여는 사육 전문가와 파충류 진료 수의사의 지침을 확인해요.</p>
+</section>
+</main><footer>GECKO CARE · 작은 생명과 건강하게 오래 함께하기 🤍</footer>
+<script>
+const groups=[
+["🏠 사육 환경",["베이비용 사육장","열원 및 온도조절기","디지털 온도계 및 습도계","따뜻한 은신처","시원한 은신처","습식 은신처","물그릇"]],
+["🍽️ 먹이 및 영양",["적절한 크기의 생먹이","칼슘제","비타민제","먹이곤충 사육통","먹이 핀셋","먹이 그릇"]],
+["🧹 청결 및 건강",["키친타월 바닥재","청소 도구","전자저울","임시 격리통","파충류 진료 동물병원 확인"]],
+["💚 입양 전 확인",["사육장 환경 테스트","먹이 급여 방법 확인","개체 건강 상태 확인","입양 날짜 정하기"]]
+];
+const daily=["깨끗한 물 제공 및 물그릇 확인","온도와 온도조절기 확인","습식 은신처 상태 확인","먹이 급여 및 식욕 확인","배설물과 몸 상태 관찰"];
+const $=id=>document.getElementById(id);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+let checks=load("gc-checks",{}), dailyDone=load("gc-daily",{}), weights=load("gc-weights",[]);
+function renderChecks(){let root=$("checklist");root.innerHTML="";let total=0,done=0;groups.forEach((g,gi)=>{let box=document.createElement("div");box.className="group";let h=document.createElement("h3");h.textContent=g[0];box.append(h);g[1].forEach((name,ii)=>{total++;let key=gi+"-"+ii;let label=document.createElement("label");label.className="item"+(checks[key]?" done":"");let cb=document.createElement("input");cb.type="checkbox";cb.checked=!!checks[key];cb.addEventListener("change",()=>{checks[key]=cb.checked;save("gc-checks",checks);renderChecks()});let span=document.createElement("span");span.textContent=name;label.append(cb,span);box.append(label);if(checks[key])done++});root.append(box)});$("percent").textContent=Math.round(done/total*100)+"%";$("count").textContent=done+" / "+total;$("bar").style.width=(done/total*100)+"%"}
+function renderDaily(){let key=new Date().toISOString().slice(0,10);$("today").textContent=key;let done=dailyDone[key]||[];$("dailyTasks").innerHTML="";daily.forEach((name,i)=>{let l=document.createElement("label"),c=document.createElement("input");c.type="checkbox";c.checked=done.includes(i);c.onchange=()=>{let a=dailyDone[key]||[];dailyDone[key]=c.checked?[...a,i]:a.filter(x=>x!==i);save("gc-daily",dailyDone)};l.append(c,document.createTextNode(name));$("dailyTasks").append(l)})}
+function renderWeights(){$("weights").innerHTML=weights.length?weights.slice().reverse().map(w=>`${w.date} · ${w.value} g`).join("<br>"):"아직 기록이 없어요."}
+$("petName").value=localStorage.getItem("gc-name")||"";$("petName").oninput=()=>localStorage.setItem("gc-name",$("petName").value);
+$("adoptDate").value=localStorage.getItem("gc-date")||"";$("adoptDate").onchange=()=>localStorage.setItem("gc-date",$("adoptDate").value);
+$("weightDate").value=new Date().toISOString().slice(0,10);
+$("addWeight").onclick=()=>{let v=parseFloat($("weight").value);if(!Number.isFinite(v)||v<=0)return alert("체중을 g 단위로 입력해줘.");weights.push({date:$("weightDate").value,value:v});save("gc-weights",weights);$("weight").value="";renderWeights()};
+$("resetDaily").onclick=()=>{dailyDone[new Date().toISOString().slice(0,10)]=[];save("gc-daily",dailyDone);renderDaily();$("dailyStatus").textContent="오늘 체크를 초기화했어요."};
+$("saveDaily").onclick=()=>{$("dailyStatus").textContent="오늘 기록을 이 기기에 저장했어요."};
+renderChecks();renderDaily();renderWeights();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body></html>
